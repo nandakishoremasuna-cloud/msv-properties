@@ -1,0 +1,419 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f8f5;
+    color: #222222;
+}
+
+h1 {
+    background-color: #1c2925;
+    color: white;
+    padding: 25px;
+    margin: 0;
+}
+
+nav {
+    padding: 20px;
+    background-color: white;
+}
+
+nav a {
+    color: #1c2925;
+    text-decoration: none;
+    margin-right: 25px;
+    font-weight: bold;
+}
+
+h2 {
+    margin: 40px 20px 10px;
+}
+
+p {
+    margin: 10px 20px;
+}
+
+.hero {
+    min-height: 450px;
+    background: linear-gradient(135deg, #1c2925, #526b5c);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.hero h2 {
+    font-size: 48px;
+    margin: 0 0 15px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    background-color: white;
+    color: #1c2925;
+    padding: 15px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.properties {
+    padding: 60px 30px;
+    text-align: center;
+    background-color: #f8f8f5;
+}
+
+.properties h2 {
+    font-size: 32px;
+    color: #1c2925;
+}
+
+.property-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.property-card {
+    background: white;
+    width: 280px;
+    padding-bottom: 25px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.property-image {
+    height: 180px;
+}
+
+.villa {
+    background: linear-gradient(135deg, #718879, #263c32);
+}
+
+.apartment {
+    background: linear-gradient(135deg, #a9b7ae, #526b5c);
+}
+
+.family {
+    background: linear-gradient(135deg, #c7bda8, #70634e);
+}
+
+.property-card h3 {
+    color: #1c2925;
+}
+
+.property-card p {
+    padding: 0 12px;
+}
+
+.property-card a {
+    color: #526b5c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.categories {
+    padding: 60px 30px;
+    text-align: center;
+    background-color: white;
+}
+
+.categories h2 {
+    color: #1c2925;
+    font-size: 32px;
+}
+
+.category-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.category-card {
+    background-color: #eef1ed;
+    padding: 30px 20px;
+    width: 220px;
+    border-radius: 8px;
+    border-bottom: 4px solid #526b5c;
+}
+
+.category-card h3 {
+    color: #1c2925;
+}
+
+.locations {
+    padding: 60px 30px;
+    text-align: center;
+    background-color: #f8f8f5;
+}
+
+.locations h2 {
+    color: #1c2925;
+    font-size: 32px;
+}
+
+.location-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.location-card {
+    width: 250px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid #e2e6e1;
+}
+
+.location-card h3 {
+    color: #1c2925;
+}
+
+.location-card p {
+    color: #666;
+}
+
+.about {
+    padding: 70px 30px;
+    text-align: center;
+    background-color: white;
+    color: #333;
+}
+
+.about h2 {
+    font-size: 32px;
+    color: #1c2925;
+}
+
+.about-intro {
+    font-size: 20px;
+    font-weight: bold;
+    color: #526b5c;
+}
+
+.about > p:not(.about-intro) {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.8;
+}
+
+.about-values {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.about-values div {
+    background: #f3f5f1;
+    padding: 25px;
+    width: 280px;
+    border-radius: 8px;
+}
+
+.about-values h3 {
+    color: #1c2925;
+}
+
+.contact {
+    padding: 70px 20px;
+    text-align: center;
+    background-color: #eef1ed;
+}
+
+.contact h2 {
+    color: #1c2925;
+    font-size: 32px;
+}
+
+.contact-form {
+    max-width: 550px;
+    margin: 35px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    padding: 15px;
+    border: 1px solid #d5dcd5;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.contact-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.contact-form button {
+    padding: 16px;
+    background-color: #1c2925;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: #526b5c;
+}
+
+.footer {
+    background-color: #1c2925;
+    color: white;
+    padding: 50px 30px 15px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 35px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.footer-brand {
+    max-width: 300px;
+}
+
+.footer h2 {
+    color: white;
+}
+
+.footer h3 {
+    color: #c6d5c9;
+}
+
+.footer a {
+    display: block;
+    color: #e1e7e2;
+    text-decoration: none;
+    margin: 12px 0;
+}
+
+.footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid #526b5c;
+    margin-top: 35px;
+    padding-top: 15px;
+    text-align: center;
+    color: #c6d5c9;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+/* Make sizing consistent */
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Tablet and mobile screens */
+@media screen and (max-width: 768px) {
+
+    /* Header */
+    header h1 {
+        text-align: center;
+        font-size: 25px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav a {
+        margin-right: 0;
+        font-size: 14px;
+    }
+
+    /* Hero section */
+    .hero {
+        min-height: 350px;
+        padding: 25px 15px;
+    }
+
+    .hero h2 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    /* Section headings */
+    .properties h2,
+    .categories h2,
+    .locations h2,
+    .about h2,
+    .contact h2 {
+        font-size: 26px;
+    }
+
+    /* Property cards */
+    .property-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .category-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .location-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    /* About section */
+    .about-values div {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    /* Contact form */
+    .contact-form {
+        width: 100%;
+    }
+
+    /* Footer */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+}
