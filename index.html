@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MSV PROPERTIES</title>
     <link rel="stylesheet" href="style.css">
-    <head>
+ </head>
 <body>
 
 
@@ -23,7 +23,7 @@
     <a href="#contact">Contact</a>
 </nav>
 
-</header id="home">
+</header>
 
 <section class="hero">
     <h2>Find Your Dream Home</h2>
@@ -33,7 +33,7 @@
         in Hyderabad.
     </p>
 
-    <a href="#" class="hero-button">Explore Properties</a>
+    <a href="#properties" class="hero-button">Explore Properties</a>
 </section>
 
 <section class="properties" id="properties">
@@ -46,7 +46,7 @@
             <div class="property-image villa"></div>
             <h3>Luxury Villas</h3>
             <p>Premium independent villas in Hyderabad.</p>
-            <a href="#">View Details</a>
+            <a href="#contact">Enquire Now</a>
         </div>
 
         <div class="property-card">
@@ -168,17 +168,10 @@
     <p>Get in touch with MSV PROPERTIES today.</p>
 
    
-<form class="contact-form" action="https://formsubmit.co/msvpropertiesofficial@gmail.com" method="POST">
-
-    <input type="hidden" name="_subject" value="New MSV PROPERTIES Website Enquiry">
-    <input type="hidden" name="_template" value="table">
-
+<form class="contact-form" onsubmit="sendWhatsApp(event)">
     <input type="text" name="name" placeholder="Your Full Name" required>
-
     <input type="tel" name="phone" placeholder="Your Phone Number" required>
-
     <input type="email" name="email" placeholder="Your Email Address">
-
     <select name="property_type" required>
         <option value="">Select Property Type</option>
         <option>Luxury Villa</option>
@@ -186,14 +179,9 @@
         <option>3 BHK Apartment</option>
         <option>4 BHK Apartment</option>
     </select>
-
     <textarea name="message" placeholder="Tell us what you are looking for"></textarea>
-
-    <button type="submit">Submit Enquiry</button>
-
+    <button type="submit">Send Enquiry via WhatsApp</button>
 </form>
-
-<button type="button" onclick="sendWhatsApp()">Send via WhatsApp</button>
 </section>
 
 <footer class="footer">
@@ -228,45 +216,11 @@
 </footer>
 
 <script>
-function sendWhatsApp() {
+function sendWhatsApp(event) {
+    event.preventDefault();
     const form = document.querySelector(".contact-form");
-
-    if (!form.reportValidity()) {
-        return;
-    }
-
-    const data = new FormData(form);
-
-    const name = data.get("name");
-    const phone = data.get("phone");
-    const email = data.get("email") || "Not provided";
-    const property = data.get("property_type");
-    const message = data.get("message") || "No additional details";
-
-    const whatsappMessage =
-        "Hello MSV PROPERTIES!\n\n" +
-        "New Property Enquiry\n\n" +
-        "Name: " + name + "\n" +
-        "Phone: " + phone + "\n" +
-        "Email: " + email + "\n" +
-        "Property Type: " + property + "\n" +
-        "Message: " + message;
-
-    const url = "https://wa.me/917660945245?text=" +
-        encodeURIComponent(whatsappMessage);
-
-    window.open(url, "_blank");
-}
-</script>
-
-<script>
-function sendWhatsApp() {
-    const form = document.querySelector(".contact-form");
-
     if (!form.reportValidity()) return;
-
     const data = new FormData(form);
-
     const message =
         "New MSV PROPERTIES Enquiry\n\n" +
         "Name: " + data.get("name") + "\n" +
@@ -274,10 +228,7 @@ function sendWhatsApp() {
         "Email: " + (data.get("email") || "Not provided") + "\n" +
         "Property: " + data.get("property_type") + "\n" +
         "Message: " + (data.get("message") || "Not provided");
-
-    const url = "https://wa.me/917660945245?text=" +
-        encodeURIComponent(message);
-
+    const url = "https://wa.me/917660945245?text=" + encodeURIComponent(message);
     window.open(url, "_blank");
 }
 </script>
