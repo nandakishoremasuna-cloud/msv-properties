@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
@@ -55,7 +56,7 @@
     </section>
 
     <section class="properties section-pad" id="properties">
-      <div class="section-heading reveal"><div><p class="eyebrow">A CLOSER LOOK</p><h2>Spaces worth<br>coming home to.</h2></div><p>Explore a selection of residential possibilities across Hyderabad.</p></div>
+      <div class="section-heading reveal"><div><p class="eyebrow">A CLOSER LOOK</p><h2>Spaces worth<br>coming home to.</h2></div><p>Explore residential possibilities across Hyderabad. Photography is illustrative; actual property details and availability are confirmed directly by MSV PROPERTIES.</p></div>
       <div class="property-grid">
         <a class="property-card property-large reveal" href="#contact">
           <div class="property-photo photo-villa" role="img" aria-label="Modern luxury villa surrounded by greenery"><span class="photo-index">01</span><span class="photo-arrow">↗</span></div>
@@ -110,6 +111,7 @@
         <label><span>I'm interested in</span><select name="property_type" required><option value="">Choose a property type</option><option>Luxury Villa</option><option>2 BHK Apartment</option><option>3 BHK Apartment</option><option>4 BHK Apartment</option></select></label>
         <label class="full-field"><span>Anything else? <small>(optional)</small></span><textarea name="message" placeholder="Location, budget or anything you'd like us to know"></textarea></label>
         <button type="submit">Send enquiry on WhatsApp <span>↗</span></button>
+        <p class="form-note">Your details will be included in a WhatsApp message to MSV PROPERTIES. Please review the message before sending.</p>
       </form>
     </section>
   </main>
@@ -181,8 +183,9 @@
       const camera = new THREE.PerspectiveCamera(34, stage.clientWidth / stage.clientHeight, 0.1, 100);
       camera.position.set(7.8, 5.1, 9.5);
       camera.lookAt(0, 1.25, 0);
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.7));
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+      renderer.setClearColor(0x000000, 0);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.setSize(stage.clientWidth, stage.clientHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -226,12 +229,13 @@
       };
       window.addEventListener("resize", resize);
       let pointerX=0,pointerY=0,currentX=0,currentY=0;
-      stage.addEventListener("pointermove", e => {
+      const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (finePointer) stage.addEventListener("pointermove", e => {
         const r=stage.getBoundingClientRect();
         pointerX=((e.clientX-r.left)/r.width-0.5)*0.22;
         pointerY=((e.clientY-r.top)/r.height-0.5)*0.12;
       });
-      stage.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;});
+      if (finePointer) stage.addEventListener("pointerleave",()=>{pointerX=0;pointerY=0;});
       const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       function animate(){
         requestAnimationFrame(animate);
