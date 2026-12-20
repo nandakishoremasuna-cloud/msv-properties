@@ -181,7 +181,8 @@
       const stage=document.querySelector(".hero-stage");
       const scene=new THREE.Scene();
       const camera=new THREE.PerspectiveCamera(31,stage.clientWidth/stage.clientHeight,.1,150);
-      camera.position.set(9.2,6.4,11.8);
+      const mobileView=window.matchMedia("(max-width:650px)").matches;
+      camera.position.set(...(mobileView?[12.8,8.2,17.8]:[9.2,6.4,11.8]));
       camera.lookAt(0,1.65,0);
       const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"high-performance"});
       renderer.setClearColor(0x000000,0);
