@@ -111,3 +111,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   outline-offset:4px;
 }
 ::selection{background:#cbd7cb;color:#202521}
+
+
+/* Clear visual fallbacks and honest enquiry guidance. */
+.property-photo{background-color:#dfe4dc}
+.photo-villa{background-image:linear-gradient(180deg,rgba(22,30,25,.02),rgba(22,30,25,.1)),url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1500&q=85")}
+.photo-apartment{background-image:linear-gradient(rgba(32,37,33,.04),rgba(32,37,33,.04)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85")}
+.photo-home{background-image:linear-gradient(rgba(32,37,33,.04),rgba(32,37,33,.04)),url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85")}
+.about-image{background-color:#dfe4dc}
+.form-note{grid-column:1/-1;text-align:center;margin:0;color:#69736a;font-size:10px;line-height:1.7}
+@media(max-width:650px){.form-note{grid-column:auto}}
