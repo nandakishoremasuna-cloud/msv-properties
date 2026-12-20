@@ -103,3 +103,11 @@ a{color:inherit;text-decoration:none}
 /* Static architectural fallback when WebGL or the Three.js module is unavailable. */
 .hero-stage.three-unavailable::after{content:"";position:absolute;z-index:2;width:min(58%,460px);height:48%;right:15%;bottom:22%;background:linear-gradient(145deg,#faf9f3 0 38%,#d8ded5 38% 40%,#e8e7df 40% 100%);clip-path:polygon(0 25%,52% 0,100% 22%,100% 100%,0 100%);filter:drop-shadow(18px 25px 18px rgba(45,58,48,.16));}
 .hero-stage.three-unavailable::before{content:"";position:absolute;z-index:2;width:min(58%,460px);height:29%;right:15%;bottom:22%;background:repeating-linear-gradient(90deg,transparent 0 12%,rgba(102,126,112,.78) 12% 13%,transparent 13% 23%),linear-gradient(180deg,rgba(132,157,144,.5),rgba(74,99,84,.7));clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.72;}
+
+
+/* Keyboard focus should remain clear on every interactive control. */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--sage);
+  outline-offset:4px;
+}
+::selection{background:#cbd7cb;color:#202521}
