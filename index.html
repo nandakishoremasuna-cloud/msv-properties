@@ -40,29 +40,8 @@
     <h2>Featured Properties</h2>
     <p>Explore our exclusive property collection.</p>
 
-    <div class="property-container">
-
-        <div class="property-card">
-            <div class="property-image villa"></div>
-            <h3>Luxury Villas</h3>
-            <p>Premium independent villas in Hyderabad.</p>
-            <a href="#contact">Enquire Now</a>
-        </div>
-
-        <div class="property-card">
-            <div class="property-image apartment"></div>
-            <h3>Premium Apartments</h3>
-            <p>Beautiful apartments for modern living.</p>
-            <a href="#">View Details</a>
-        </div>
-
-        <div class="property-card">
-            <div class="property-image family"></div>
-            <h3>Family Homes</h3>
-            <p>Comfortable homes for your family.</p>
-            <a href="#">View Details</a>
-        </div>
-
+    <div class="property-container" id="listing-container" aria-live="polite">
+        <p>Loading property listings…</p>
     </div>
 </section>
 
@@ -203,8 +182,8 @@
 
         <div class="footer-social">
             <h3>Follow Us</h3>
-            <a href="#" target="_blank">Instagram</a>
-            <a href="#" target="_blank">YouTube</a>
+            
+            
         </div>
 
     </div>
@@ -216,6 +195,52 @@
 </footer>
 
 <script>
+async function loadListings() {
+    const container = document.getElementById("listing-container");
+    try {
+        const response = await fetch("./data/properties.json", {cache: "no-cache"});
+        if (!response.ok) throw new Error("Listings unavailable");
+        const data = await response.json();
+        const listings = (data.properties || []).filter(p => p.status !== "Hidden");
+        container.replaceChildren();
+        if (!listings.length) {
+            const p = document.createElement("p");
+            p.textContent = "Contact us for current property availability.";
+            container.append(p);
+        }
+        for (const item of listings) {
+            const card = document.createElement("article");
+            card.className = "property-card";
+            if (item.photo) {
+                const img = document.createElement("img");
+                img.src = item.photo;
+                img.alt = item.title || "Property photo";
+                img.loading = "lazy";
+                img.style.cssText = "width:100%;height:220px;object-fit:cover;border-radius:10px";
+                card.append(img);
+            }
+            const title = document.createElement("h3");
+            title.textContent = item.title;
+            card.append(title);
+            for (const value of [item.type, item.location, item.price, item.description]) {
+                if (!value) continue;
+                const p = document.createElement("p");
+                p.textContent = value;
+                card.append(p);
+            }
+            const link = document.createElement("a");
+            link.textContent = "Enquire on WhatsApp";
+            link.href = "https://wa.me/917660945245?text=" + encodeURIComponent("Hello MSV PROPERTIES, I would like to enquire about " + item.title);
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            card.append(link);
+            container.append(card);
+        }
+    } catch (error) {
+        container.textContent = "Listings are temporarily unavailable. Please contact us below.";
+    }
+}
+loadListings();
 function sendWhatsApp(event) {
     event.preventDefault();
     const form = document.querySelector(".contact-form");
