@@ -1,0 +1,26 @@
+backend:
+  name: git-gateway
+  branch: property-admin-dashboard
+media_folder: "uploads"
+public_folder: "/uploads"
+collections:
+  - name: "listings"
+    label: "Property listings"
+    files:
+      - name: "properties"
+        label: "Manage properties"
+        file: "data/properties.json"
+        format: "json"
+        fields:
+          - label: "Properties"
+            name: "properties"
+            widget: "list"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "Property name", name: "title", widget: "string" }
+              - { label: "Property type", name: "type", widget: "select", options: ["Luxury Villa", "2 BHK Apartment", "3 BHK Apartment", "4 BHK Apartment"] }
+              - { label: "Location", name: "location", widget: "string" }
+              - { label: "Price (optional)", name: "price", widget: "string", required: false }
+              - { label: "Cover photo", name: "photo", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "Visibility", name: "status", widget: "select", options: ["Visible", "Hidden"], default: "Visible" }
